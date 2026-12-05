@@ -254,7 +254,7 @@ def index():
 
 @app.get("/health")
 def health():
-    return jsonify({"ok": True, "service": "XAVION AI", "version": "1.0.0", "ai_configured": bool(OPENAI_API_KEY), "access_configured": bool(XAVION_ACCESS_KEY)})
+    return jsonify({"ok": True, "service": "XAVION AI", "version": "1.0.1", "ai_configured": bool(OPENAI_API_KEY), "access_configured": bool(XAVION_ACCESS_KEY)})
 
 
 @app.post("/api/execute")
@@ -287,7 +287,9 @@ def execute_task():
         "tool_choice": "auto",
         "input": user_input,
         "max_output_tokens": 16000,
-        "text": {"format": {"type": "json_object"}},
+        # Do not enable Responses JSON mode in the same request as hosted
+        # web_search. SYSTEM_PROMPT already requires a JSON-only response;
+        # parse_json_object() validates and safely parses that response.
     }
     try:
         response = requests.post(
