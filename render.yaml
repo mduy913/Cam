@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: xavion-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 300
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-astra
+      - key: XAVION_ACCESS_KEY
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "50"
